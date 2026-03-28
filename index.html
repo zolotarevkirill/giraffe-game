@@ -154,6 +154,15 @@
 
   .action-btn:active { transform: scale(0.94); opacity: 0.85; }
 
+  @media (max-width: 500px) {
+    .action-btn { padding: 10px 12px; font-size: 13px; gap: 4px; }
+    #actions { gap: 6px; }
+    .stat-group-title { font-size: 10px; }
+    .stat-icon { font-size: 12px; }
+    .stat-bar-bg { height: 6px; }
+    #clock { font-size: 15px; }
+  }
+
   .btn-feed { background: rgba(76, 175, 80, 0.85); }
   .btn-water { background: rgba(33, 150, 243, 0.85); }
   .btn-play { background: rgba(255, 152, 0, 0.85); }
@@ -251,9 +260,10 @@ const ctx = canvas.getContext('2d');
 
 let W, H, GROUND_Y, SCALE;
 
-const DPR = window.devicePixelRatio || 1;
+let DPR = window.devicePixelRatio || 1;
 
 function resize() {
+  DPR = window.devicePixelRatio || 1;
   const vw = window.innerWidth;
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   canvas.style.width = vw + 'px';
